@@ -17,7 +17,6 @@ return {
         "python",
         "regex",
         "typescript",
-        "vim",
         "yaml",
       },
     },

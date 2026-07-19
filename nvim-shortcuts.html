@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neovim Shortcuts</title>
+<style>
+:root {
+  --bg:            #0c1220;
+  --surface:       #131c2e;
+  --surface-hover: #19253d;
+  --border:        #1f2f4a;
+  --text:          #d4dff5;
+  --text-dim:      #5a6e9a;
+  --key-fg:        #c8a84b;
+  --key-bg:        #1d1608;
+  --key-border-t:  #302410;
+  --key-border-b:  #080500;
+  --header-bg:     rgba(12,18,32,0.94);
+  --custom-border: #2a5c30;
+  --custom-badge-bg:  #1a3020;
+  --custom-badge-fg:  #5fc96a;
+  --count-color:   #3a4e72;
+  --cat-line:      #1a2840;
+  --shadow:        rgba(0,0,0,0.5);
+  --mode-n:  #3d5bd9;
+  --mode-i:  #2ea84a;
+  --mode-v:  #d96a1a;
+  --mode-o:  #9b3dcf;
+  --mode-c:  #c49a06;
+  --mode-t:  #18a880;
+  --mode-s:  #606878;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:            #edf1fb;
+    --surface:       #ffffff;
+    --surface-hover: #f3f6fd;
+    --border:        #c4cfe6;
+    --text:          #18253e;
+    --text-dim:      #5568a0;
+    --key-fg:        #7a5010;
+    --key-bg:        #fef7e4;
+    --key-border-t:  #dfc070;
+    --key-border-b:  #b08818;
+    --header-bg:     rgba(237,241,251,0.94);
+    --custom-border: #3a8c44;
+    --custom-badge-bg:  #e4f5e6;
+    --custom-badge-fg:  #286830;
+    --count-color:   #aab8d8;
+    --cat-line:      #d0d9ef;
+    --shadow:        rgba(0,0,0,0.12);
+    --mode-n:  #3d5bd9;
+    --mode-i:  #2ea84a;
+    --mode-v:  #d96a1a;
+    --mode-o:  #9b3dcf;
+    --mode-c:  #b58c00;
+    --mode-t:  #18a880;
+    --mode-s:  #8090a8;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:            #0c1220;
+  --surface:       #131c2e;
+  --surface-hover: #19253d;
+  --border:        #1f2f4a;
+  --text:          #d4dff5;
+  --text-dim:      #5a6e9a;
+  --key-fg:        #c8a84b;
+  --key-bg:        #1d1608;
+  --key-border-t:  #302410;
+  --key-border-b:  #080500;
+  --header-bg:     rgba(12,18,32,0.94);
+  --custom-border: #2a5c30;
+  --custom-badge-bg:  #1a3020;
+  --custom-badge-fg:  #5fc96a;
+  --count-color:   #3a4e72;
+  --cat-line:      #1a2840;
+  --shadow:        rgba(0,0,0,0.5);
+}
+
+:root[data-theme="light"] {
+  --bg:            #edf1fb;
+  --surface:       #ffffff;
+  --surface-hover: #f3f6fd;
+  --border:        #c4cfe6;
+  --text:          #18253e;
+  --text-dim:      #5568a0;
+  --key-fg:        #7a5010;
+  --key-bg:        #fef7e4;
+  --key-border-t:  #dfc070;
+  --key-border-b:  #b08818;
+  --header-bg:     rgba(237,241,251,0.94);
+  --custom-border: #3a8c44;
+  --custom-badge-bg:  #e4f5e6;
+  --custom-badge-fg:  #286830;
+  --count-color:   #aab8d8;
+  --cat-line:      #d0d9ef;
+  --shadow:        rgba(0,0,0,0.12);
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.site-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--key-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.leader-note {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.leader-note code {
+  font-family: "Menlo","Monaco","Consolas",monospace;
+  font-size: 11px;
+  background: var(--key-bg);
+  color: var(--key-fg);
+  border: 1px solid var(--key-border-t);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.search-wrap {
+  flex: 1;
+  max-width: 280px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#search {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12.5px;
+  padding: 5px 10px;
+  outline: none;
+  transition: border-color 0.12s;
+  font-family: inherit;
+}
+
+#search::placeholder { color: var(--text-dim); }
+#search:focus { border-color: var(--key-fg); }
+
+#count {
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* ── THEME TOGGLE ── */
+.theme-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 3px 8px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: border-color 0.12s, color 0.12s;
+}
+.theme-btn:hover { border-color: var(--key-fg); color: var(--key-fg); }
+
+/* ── MAIN ── */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── CATEGORY CARD ── */
+.cat {
+  display: flex;
+  flex-direction: column;
+}
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--cat-line);
+  margin-bottom: 1px;
+}
+
+.cat-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.cat-count {
+  font-size: 10px;
+  color: var(--count-color);
+  margin-left: auto;
+}
+
+/* ── SHORTCUT ROW ── */
+.row {
+  display: grid;
+  grid-template-columns: 210px 68px 1fr;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  transition: background 0.1s;
+}
+
+.row:hover { background: var(--surface-hover); }
+
+.row.custom {
+  border-left-color: var(--custom-border);
+  padding-left: 8px;
+}
+
+.row.hidden { display: none; }
+
+/* ── KEYS ── */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+kbd {
+  display: inline-block;
+  font-family: "Menlo","Monaco","Consolas","Courier New",monospace;
+  font-size: 11px;
+  color: var(--key-fg);
+  background: var(--key-bg);
+  border: 1px solid var(--key-border-t);
+  border-bottom-color: var(--key-border-b);
+  border-radius: 4px;
+  padding: 1px 5px 2px;
+  box-shadow: 0 2px 0 var(--key-border-b);
+  white-space: nowrap;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.ksep {
+  font-size: 9px;
+  color: var(--text-dim);
+  opacity: 0.5;
+  line-height: 1;
+}
+
+/* ── MODES ── */
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.m {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+  padding: 1px 4px;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: #fff;
+}
+.m-n { background: var(--mode-n); }
+.m-i { background: var(--mode-i); }
+.m-v,.m-x { background: var(--mode-v); }
+.m-o { background: var(--mode-o); }
+.m-c { background: var(--mode-c); color: #1a1000; }
+.m-t { background: var(--mode-t); }
+.m-s { background: var(--mode-s); }
+
+/* ── DESCRIPTION ── */
+.desc {
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desc .note {
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.custom-badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--custom-badge-bg);
+  color: var(--custom-badge-fg);
+  border-radius: 2px;
+  padding: 1px 4px;
+  flex-shrink: 0;
+}
+
+/* ── EMPTY STATE ── */
+.empty {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--text-dim);
+  display: none;
+}
+
+.cat.empty-cat { display: none; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="site-title">Neovim Shortcuts</span>
+  <span class="leader-note"><code>&lt;leader&gt;</code> = Space &nbsp;·&nbsp; <code>&lt;localleader&gt;</code> = \</span>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Filter shortcuts…" autocomplete="off" spellcheck="false">
+    <span id="count"></span>
+  </div>
+  <button class="theme-btn" id="theme-btn" title="Toggle theme">◑</button>
+</header>
+
+<main id="main"></main>
+<p class="empty" id="empty">No shortcuts match your filter.</p>
+
+<script>
+const K = (s) => `<kbd>${s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</kbd>`;
+const KK = (...ks) => ks.map(K).join(`<span class="ksep"> / </span>`);
+const M = (...ms) => ms.map(m => `<span class="m m-${m}">${m}</span>`).join('');
+
+const data = [
+  // ─── CUSTOM — Navigation ───────────────────────────────────
+  { cat: "Custom — Navigation & Editing", keys: KK(";"),         modes: M("n","v"),     desc: "Enter command mode", note: "replaces default ;",  custom: true },
+  { cat: "Custom — Navigation & Editing", keys: KK(":"),         modes: M("n","v"),     desc: "Repeat f/t/F/T jump", note: "replaces default :", custom: true },
+  { cat: "Custom — Navigation & Editing", keys: KK("jj","kk"),   modes: M("i"),         desc: "Escape to normal mode",                          custom: true },
+  { cat: "Custom — Navigation & Editing", keys: KK("n"),         modes: M("n"),         desc: "Next search result (centered)",                  custom: true },
+  { cat: "Custom — Navigation & Editing", keys: KK("N"),         modes: M("n"),         desc: "Prev search result (centered)",                  custom: true },
+
+  // ─── CUSTOM — Tmux ──────────────────────────────────────────
+  { cat: "Custom — Tmux Navigation", keys: KK("<C-h>"),          modes: M("n"),         desc: "Navigate left (tmux-aware)",   custom: true },
+  { cat: "Custom — Tmux Navigation", keys: KK("<C-j>"),          modes: M("n"),         desc: "Navigate down (tmux-aware)",   custom: true },
+  { cat: "Custom — Tmux Navigation", keys: KK("<C-k>"),          modes: M("n"),         desc: "Navigate up (tmux-aware)",     custom: true },
+  { cat: "Custom — Tmux Navigation", keys: KK("<C-l>"),          modes: M("n"),         desc: "Navigate right (tmux-aware)",  custom: true },
+  { cat: "Custom — Tmux Navigation", keys: KK("<C-\\\\>"),        modes: M("n"),         desc: "Navigate to last active pane", custom: true },
+  { cat: "Custom — Tmux Navigation", keys: KK("<C-Space>"),      modes: M("n"),         desc: "Navigate to next pane",        custom: true },
+
+  // ─── Motion & Flash ─────────────────────────────────────────
+  { cat: "Motion & Flash", keys: KK("j","<Down>"),   modes: M("n","x"),       desc: "Down (respects word wrap)" },
+  { cat: "Motion & Flash", keys: KK("k","<Up>"),     modes: M("n","x"),       desc: "Up (respects word wrap)" },
+  { cat: "Motion & Flash", keys: KK("s"),            modes: M("n","x","o"),   desc: "Flash — jump to location" },
+  { cat: "Motion & Flash", keys: KK("S"),            modes: M("n","o","x"),   desc: "Flash — treesitter node select" },
+  { cat: "Motion & Flash", keys: KK("r"),            modes: M("o"),           desc: "Flash — remote (jump then op)" },
+  { cat: "Motion & Flash", keys: KK("R"),            modes: M("o","x"),       desc: "Flash — treesitter search" },
+  { cat: "Motion & Flash", keys: KK("<C-s>"),        modes: M("c"),           desc: "Toggle flash search in cmdline" },
+
+  // ─── Files & Buffers ────────────────────────────────────────
+  { cat: "Files & Buffers", keys: KK("<C-s>"),       modes: M("n","i","x","s"), desc: "Save file" },
+  { cat: "Files & Buffers", keys: KK("<leader>fn"),  modes: M("n"),           desc: "New file" },
+  { cat: "Files & Buffers", keys: KK("<S-h>","[b"),  modes: M("n"),           desc: "Previous buffer" },
+  { cat: "Files & Buffers", keys: KK("<S-l>","]b"),  modes: M("n"),           desc: "Next buffer" },
+  { cat: "Files & Buffers", keys: KK("<leader>bb","<leader>`"), modes: M("n"), desc: "Switch to other buffer" },
+  { cat: "Files & Buffers", keys: KK("<leader>bd"),  modes: M("n"),           desc: "Delete buffer" },
+  { cat: "Files & Buffers", keys: KK("<leader>bo"),  modes: M("n"),           desc: "Delete other buffers" },
+  { cat: "Files & Buffers", keys: KK("<leader>bi"),  modes: M("n"),           desc: "Delete invisible buffers" },
+  { cat: "Files & Buffers", keys: KK("<leader>bD"),  modes: M("n"),           desc: "Delete buffer and window" },
+  { cat: "Files & Buffers", keys: KK("<leader>qq"),  modes: M("n"),           desc: "Quit all" },
+  { cat: "Files & Buffers", keys: KK("<Esc>"),       modes: M("n","i","s"),   desc: "Escape and clear search highlight" },
+
+  // ─── Windows & Tabs ─────────────────────────────────────────
+  { cat: "Windows & Tabs", keys: KK("<C-Up>"),        modes: M("n"),           desc: "Increase window height" },
+  { cat: "Windows & Tabs", keys: KK("<C-Down>"),      modes: M("n"),           desc: "Decrease window height" },
+  { cat: "Windows & Tabs", keys: KK("<C-Left>"),      modes: M("n"),           desc: "Decrease window width" },
+  { cat: "Windows & Tabs", keys: KK("<C-Right>"),     modes: M("n"),           desc: "Increase window width" },
+  { cat: "Windows & Tabs", keys: KK("<leader>-"),     modes: M("n"),           desc: "Split window below" },
+  { cat: "Windows & Tabs", keys: KK("<leader>|"),     modes: M("n"),           desc: "Split window right" },
+  { cat: "Windows & Tabs", keys: KK("<leader>wd"),    modes: M("n"),           desc: "Delete window" },
+  { cat: "Windows & Tabs", keys: KK("<leader>wm","<leader>uZ"), modes: M("n"), desc: "Toggle window zoom" },
+  { cat: "Windows & Tabs", keys: KK("<leader>uz"),    modes: M("n"),           desc: "Toggle zen mode" },
+  { cat: "Windows & Tabs", keys: KK("<leader><tab><tab>"), modes: M("n"),      desc: "New tab" },
+  { cat: "Windows & Tabs", keys: KK("<leader><tab>]"), modes: M("n"),          desc: "Next tab" },
+  { cat: "Windows & Tabs", keys: KK("<leader><tab>["), modes: M("n"),          desc: "Previous tab" },
+  { cat: "Windows & Tabs", keys: KK("<leader><tab>l"), modes: M("n"),          desc: "Last tab" },
+  { cat: "Windows & Tabs", keys: KK("<leader><tab>f"), modes: M("n"),          desc: "First tab" },
+  { cat: "Windows & Tabs", keys: KK("<leader><tab>d"), modes: M("n"),          desc: "Close tab" },
+  { cat: "Windows & Tabs", keys: KK("<leader><tab>o"), modes: M("n"),          desc: "Close other tabs" },
+
+  // ─── LSP ────────────────────────────────────────────────────
+  { cat: "LSP", keys: KK("gd"),            modes: M("n"),       desc: "Go to definition" },
+  { cat: "LSP", keys: KK("gr"),            modes: M("n"),       desc: "References" },
+  { cat: "LSP", keys: KK("gI"),            modes: M("n"),       desc: "Go to implementation" },
+  { cat: "LSP", keys: KK("gy"),            modes: M("n"),       desc: "Go to type definition" },
+  { cat: "LSP", keys: KK("gD"),            modes: M("n"),       desc: "Go to declaration" },
+  { cat: "LSP", keys: KK("K"),             modes: M("n"),       desc: "Hover documentation" },
+  { cat: "LSP", keys: KK("gK"),            modes: M("n"),       desc: "Signature help" },
+  { cat: "LSP", keys: KK("<C-k>"),         modes: M("i"),       desc: "Signature help (insert)" },
+  { cat: "LSP", keys: KK("<leader>ca"),    modes: M("n","v"),   desc: "Code action" },
+  { cat: "LSP", keys: KK("<leader>cc"),    modes: M("n","v"),   desc: "Run codelens" },
+  { cat: "LSP", keys: KK("<leader>cC"),    modes: M("n"),       desc: "Refresh & display codelens" },
+  { cat: "LSP", keys: KK("<leader>cr"),    modes: M("n"),       desc: "Rename symbol" },
+  { cat: "LSP", keys: KK("<leader>cR"),    modes: M("n"),       desc: "Rename file" },
+  { cat: "LSP", keys: KK("<leader>cA"),    modes: M("n"),       desc: "Source action" },
+  { cat: "LSP", keys: KK("<leader>co"),    modes: M("n"),       desc: "Organize imports" },
+  { cat: "LSP", keys: KK("<leader>cf"),    modes: M("n","x"),   desc: "Format" },
+  { cat: "LSP", keys: KK("<leader>cl"),    modes: M("n"),       desc: "LSP info" },
+  { cat: "LSP", keys: KK("<leader>cm"),    modes: M("n"),       desc: "Open Mason" },
+  { cat: "LSP", keys: KK("<leader>cs"),    modes: M("n"),       desc: "Symbols (Trouble)" },
+  { cat: "LSP", keys: KK("<leader>cS"),    modes: M("n"),       desc: "LSP references / definitions (Trouble)" },
+  { cat: "LSP", keys: KK("]]","<A-n>"),    modes: M("n"),       desc: "Next reference" },
+  { cat: "LSP", keys: KK("[[","<A-p>"),    modes: M("n"),       desc: "Previous reference" },
+
+  // ─── Diagnostics ────────────────────────────────────────────
+  { cat: "Diagnostics", keys: KK("<leader>cd"), modes: M("n"),  desc: "Line diagnostics (float)" },
+  { cat: "Diagnostics", keys: KK("]d"),         modes: M("n"),  desc: "Next diagnostic" },
+  { cat: "Diagnostics", keys: KK("[d"),         modes: M("n"),  desc: "Prev diagnostic" },
+  { cat: "Diagnostics", keys: KK("]e"),         modes: M("n"),  desc: "Next error" },
+  { cat: "Diagnostics", keys: KK("[e"),         modes: M("n"),  desc: "Prev error" },
+  { cat: "Diagnostics", keys: KK("]w"),         modes: M("n"),  desc: "Next warning" },
+  { cat: "Diagnostics", keys: KK("[w"),         modes: M("n"),  desc: "Prev warning" },
+
+  // ─── Git ────────────────────────────────────────────────────
+  { cat: "Git", keys: KK("<leader>gg"),    modes: M("n"),       desc: "Lazygit (root dir)" },
+  { cat: "Git", keys: KK("<leader>gG"),    modes: M("n"),       desc: "Lazygit (cwd)" },
+  { cat: "Git", keys: KK("<leader>gb"),    modes: M("n"),       desc: "Git blame line" },
+  { cat: "Git", keys: KK("<leader>gL"),    modes: M("n"),       desc: "Git log (cwd)" },
+  { cat: "Git", keys: KK("<leader>gl"),    modes: M("n"),       desc: "Git log (root dir)" },
+  { cat: "Git", keys: KK("<leader>gf"),    modes: M("n"),       desc: "Current file history" },
+  { cat: "Git", keys: KK("<leader>gB"),    modes: M("n","x"),   desc: "Git browse (open in browser)" },
+  { cat: "Git", keys: KK("<leader>gY"),    modes: M("n","x"),   desc: "Git browse (copy URL)" },
+  { cat: "Git", keys: KK("]h"),            modes: M("n"),       desc: "Next hunk" },
+  { cat: "Git", keys: KK("[h"),            modes: M("n"),       desc: "Prev hunk" },
+  { cat: "Git", keys: KK("]H"),            modes: M("n"),       desc: "Last hunk" },
+  { cat: "Git", keys: KK("[H"),            modes: M("n"),       desc: "First hunk" },
+  { cat: "Git", keys: KK("<leader>ghs"),   modes: M("n","x"),   desc: "Stage hunk" },
+  { cat: "Git", keys: KK("<leader>ghr"),   modes: M("n","x"),   desc: "Reset hunk" },
+  { cat: "Git", keys: KK("<leader>ghS"),   modes: M("n"),       desc: "Stage buffer" },
+  { cat: "Git", keys: KK("<leader>ghu"),   modes: M("n"),       desc: "Undo stage hunk" },
+  { cat: "Git", keys: KK("<leader>ghR"),   modes: M("n"),       desc: "Reset buffer" },
+  { cat: "Git", keys: KK("<leader>ghp"),   modes: M("n"),       desc: "Preview hunk inline" },
+  { cat: "Git", keys: KK("<leader>ghb"),   modes: M("n"),       desc: "Blame line" },
+  { cat: "Git", keys: KK("<leader>ghB"),   modes: M("n"),       desc: "Blame buffer" },
+  { cat: "Git", keys: KK("<leader>ghd"),   modes: M("n"),       desc: "Diff this" },
+  { cat: "Git", keys: KK("<leader>ghD"),   modes: M("n"),       desc: "Diff this ~" },
+  { cat: "Git", keys: KK("ih"),            modes: M("o","x"),   desc: "Select hunk (text object)" },
+  { cat: "Git", keys: KK("<leader>uG"),    modes: M("n"),       desc: "Toggle git signs" },
+
+  // ─── Search & Replace ───────────────────────────────────────
+  { cat: "Search & Replace", keys: KK("<leader>sr"), modes: M("n","x"), desc: "Search & replace (grug-far)" },
+  { cat: "Search & Replace", keys: KK("<leader>st"), modes: M("n"),     desc: "Todo list" },
+  { cat: "Search & Replace", keys: KK("<leader>sT"), modes: M("n"),     desc: "Todo / Fix / Fixme list" },
+
+  // ─── Trouble & Quickfix ─────────────────────────────────────
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xx"),  modes: M("n"), desc: "Diagnostics (Trouble)" },
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xX"),  modes: M("n"), desc: "Buffer diagnostics (Trouble)" },
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xL"),  modes: M("n"), desc: "Location list (Trouble)" },
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xQ"),  modes: M("n"), desc: "Quickfix list (Trouble)" },
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xt"),  modes: M("n"), desc: "Todo (Trouble)" },
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xT"),  modes: M("n"), desc: "Todo / Fix / Fixme (Trouble)" },
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xl"),  modes: M("n"), desc: "Location list" },
+  { cat: "Trouble & Quickfix", keys: KK("<leader>xq"),  modes: M("n"), desc: "Quickfix list" },
+  { cat: "Trouble & Quickfix", keys: KK("[q","]q"),     modes: M("n"), desc: "Prev / Next quickfix item" },
+  { cat: "Trouble & Quickfix", keys: KK("[t","]t"),     modes: M("n"), desc: "Prev / Next todo comment" },
+
+  // ─── Editing ────────────────────────────────────────────────
+  { cat: "Editing", keys: KK("<A-j>"),      modes: M("n","i","v"), desc: "Move line down" },
+  { cat: "Editing", keys: KK("<A-k>"),      modes: M("n","i","v"), desc: "Move line up" },
+  { cat: "Editing", keys: KK("<"),          modes: M("x"),         desc: "Indent left (stay in visual)" },
+  { cat: "Editing", keys: KK(">"),          modes: M("x"),         desc: "Indent right (stay in visual)" },
+  { cat: "Editing", keys: KK("gco"),        modes: M("n"),         desc: "Add comment below" },
+  { cat: "Editing", keys: KK("gcO"),        modes: M("n"),         desc: "Add comment above" },
+  { cat: "Editing", keys: KK("<leader>K"),  modes: M("n"),         desc: "Keywordprg (man page)" },
+  { cat: "Editing", keys: KK("<leader>ur"), modes: M("n"),         desc: "Redraw / clear search / diff update" },
+  { cat: "Editing", keys: KK("<leader>?"),  modes: M("n"),         desc: "Show all buffer keymaps (which-key)" },
+
+  // ─── Toggles ────────────────────────────────────────────────
+  { cat: "Toggles", keys: KK("<leader>uf"),  modes: M("n"), desc: "Toggle autoformat (global)" },
+  { cat: "Toggles", keys: KK("<leader>uF"),  modes: M("n"), desc: "Toggle autoformat (buffer)" },
+  { cat: "Toggles", keys: KK("<leader>us"),  modes: M("n"), desc: "Toggle spell check" },
+  { cat: "Toggles", keys: KK("<leader>uw"),  modes: M("n"), desc: "Toggle line wrap" },
+  { cat: "Toggles", keys: KK("<leader>uL"),  modes: M("n"), desc: "Toggle relative line numbers" },
+  { cat: "Toggles", keys: KK("<leader>ul"),  modes: M("n"), desc: "Toggle line numbers" },
+  { cat: "Toggles", keys: KK("<leader>ud"),  modes: M("n"), desc: "Toggle diagnostics" },
+  { cat: "Toggles", keys: KK("<leader>uc"),  modes: M("n"), desc: "Toggle conceal level" },
+  { cat: "Toggles", keys: KK("<leader>uA"),  modes: M("n"), desc: "Toggle tabline" },
+  { cat: "Toggles", keys: KK("<leader>uT"),  modes: M("n"), desc: "Toggle treesitter highlight" },
+  { cat: "Toggles", keys: KK("<leader>ub"),  modes: M("n"), desc: "Toggle dark background" },
+  { cat: "Toggles", keys: KK("<leader>uD"),  modes: M("n"), desc: "Toggle dim inactive" },
+  { cat: "Toggles", keys: KK("<leader>ua"),  modes: M("n"), desc: "Toggle animations" },
+  { cat: "Toggles", keys: KK("<leader>ug"),  modes: M("n"), desc: "Toggle indent guides" },
+  { cat: "Toggles", keys: KK("<leader>uS"),  modes: M("n"), desc: "Toggle smooth scroll" },
+  { cat: "Toggles", keys: KK("<leader>uh"),  modes: M("n"), desc: "Toggle inlay hints" },
+  { cat: "Toggles", keys: KK("<leader>uZ"),  modes: M("n"), desc: "Toggle zoom" },
+  { cat: "Toggles", keys: KK("<leader>uz"),  modes: M("n"), desc: "Toggle zen mode" },
+  { cat: "Toggles", keys: KK("<leader>ui"),  modes: M("n"), desc: "Inspect highlight at cursor" },
+  { cat: "Toggles", keys: KK("<leader>uI"),  modes: M("n"), desc: "Inspect treesitter tree" },
+
+  // ─── Terminal ───────────────────────────────────────────────
+  { cat: "Terminal", keys: KK("<leader>ft"), modes: M("n"),     desc: "Open terminal (root dir)" },
+  { cat: "Terminal", keys: KK("<leader>fT"), modes: M("n"),     desc: "Open terminal (cwd)" },
+  { cat: "Terminal", keys: KK("<C-/>"),      modes: M("n","t"), desc: "Toggle terminal" },
+
+  // ─── Plugin Management ──────────────────────────────────────
+  { cat: "Plugin Management", keys: KK("<leader>l"),   modes: M("n"), desc: "Open Lazy (plugin manager)" },
+  { cat: "Plugin Management", keys: KK("<leader>L"),   modes: M("n"), desc: "LazyVim changelog" },
+  { cat: "Plugin Management", keys: KK("<leader>dpp"), modes: M("n"), desc: "Toggle profiler" },
+  { cat: "Plugin Management", keys: KK("<leader>dph"), modes: M("n"), desc: "Toggle profiler highlights" },
+  { cat: "Plugin Management", keys: KK("<localleader>r"), modes: M("n","x"), desc: "Run Lua (in lua files)" },
+];
+
+// ── Render ────────────────────────────────────────────────────
+function render(items) {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  const cats = [...new Set(items.map(i => i.cat))];
+
+  cats.forEach(cat => {
+    const rows = items.filter(i => i.cat === cat);
+    if (!rows.length) return;
+
+    const section = document.createElement('section');
+    section.className = 'cat';
+    section.dataset.cat = cat;
+
+    section.innerHTML = `
+      <div class="cat-header">
+        <span class="cat-title">${cat}</span>
+        <span class="cat-count">${rows.length}</span>
+      </div>
+      ${rows.map(r => `
+        <div class="row${r.custom ? ' custom' : ''}" data-desc="${r.desc.toLowerCase()}" data-keys="${r.keys.replace(/<[^>]+>/g,'').toLowerCase()}">
+          <div class="keys">${r.keys}</div>
+          <div class="modes">${r.modes}</div>
+          <div class="desc">
+            ${r.desc}
+            ${r.note ? `<span class="note">${r.note}</span>` : ''}
+            ${r.custom ? '<span class="custom-badge">custom</span>' : ''}
+          </div>
+        </div>
+      `).join('')}
+    `;
+    main.appendChild(section);
+  });
+
+  updateCount();
+}
+
+// ── Filter ────────────────────────────────────────────────────
+function filter() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const rows = document.querySelectorAll('.row');
+  const cats = document.querySelectorAll('.cat');
+
+  rows.forEach(row => {
+    if (!q) {
+      row.classList.remove('hidden');
+      return;
+    }
+    const keys = row.dataset.keys || '';
+    const desc = row.dataset.desc || '';
+    const cat  = (row.closest('.cat')?.dataset.cat || '').toLowerCase();
+    row.classList.toggle('hidden', !keys.includes(q) && !desc.includes(q) && !cat.includes(q));
+  });
+
+  cats.forEach(cat => {
+    const visible = cat.querySelectorAll('.row:not(.hidden)').length;
+    cat.classList.toggle('empty-cat', visible === 0);
+    // update count
+    const countEl = cat.querySelector('.cat-count');
+    if (countEl) countEl.textContent = visible;
+  });
+
+  document.getElementById('empty').style.display =
+    document.querySelectorAll('.cat:not(.empty-cat)').length === 0 ? 'block' : 'none';
+
+  updateCount();
+}
+
+function updateCount() {
+  const total   = document.querySelectorAll('.row').length;
+  const visible = document.querySelectorAll('.row:not(.hidden)').length;
+  const el = document.getElementById('count');
+  el.textContent = visible < total ? `${visible} / ${total}` : `${total} total`;
+}
+
+// ── Theme ─────────────────────────────────────────────────────
+let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.dataset.theme = t;
+  document.getElementById('theme-btn').title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
+}
+document.getElementById('theme-btn').addEventListener('click', () => {
+  applyTheme(theme === 'dark' ? 'light' : 'dark');
+});
+applyTheme(theme);
+
+// ── Init ──────────────────────────────────────────────────────
+render(data);
+document.getElementById('search').addEventListener('input', filter);
+</script>
+</body>
+</html>

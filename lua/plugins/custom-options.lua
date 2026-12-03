@@ -9,8 +9,10 @@ return {
     opts = {
       ensure_installed = {
         "bash",
+        "css",
         "html",
         "json",
+        "latex",
         "lua",
         "markdown",
         "markdown_inline",

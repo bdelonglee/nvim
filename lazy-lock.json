@@ -36,7 +36,6 @@
   "persistence.nvim": { "branch": "main", "commit": "b20b2a7887bd39c1a356980b45e03250f3dce49c" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
-  "rex-navigator.nvim": { "branch": "main", "commit": "6dc3f2fd3e3abe4738b3f7ba4185d3a5fb1c247f" },
   "rex-types": { "branch": "main", "commit": "876e9d3531aa5a245c9eaa9b1c34ae0d818c13b9" },
   "smear-cursor.nvim": { "branch": "main", "commit": "f6cb57c342268177f719acc3968b9d8de3ecc969" },
   "snacks.nvim": { "branch": "main", "commit": "882c996cf28183f4d63640de0b4c02ec886d01f2" },

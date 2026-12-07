@@ -20,7 +20,7 @@ map("n", "n", "nzz")
 
 -- TMUX / REX NAVIGATION --------------------------------------------------------
 -- Ctrl+hjkl override LazyVim's window navigation only inside a multiplexer.
--- tmux wins when nested in Rex (rex-navigator.lua clears REX_SESSION there).
+-- tmux wins when nested in Rex: its branch is checked first.
 if (vim.env.TMUX or "") ~= "" then
   map("n", "<C-h>", function()
     require("nvim-tmux-navigation").NvimTmuxNavigateLeft()
@@ -40,7 +40,7 @@ if (vim.env.TMUX or "") ~= "" then
   map("n", "<C-Space>", function()
     require("nvim-tmux-navigation").NvimTmuxNavigateNext()
   end, { desc = "Navigate Next (Tmux)" })
-elseif (vim.env.REX_SESSION or "") ~= "" then
+elseif (vim.env.REX_BLOCK or "") ~= "" then -- Rex sets REX_BLOCK in every pane
   -- Move between Neovim windows first. At an edge, hand off to Rex's
   -- `pane_focus_smart` action (~/.config/rex/init.lua): it picks the most
   -- recently used pane on that side, sharing its memory with alt+cmd+arrow.
@@ -50,10 +50,10 @@ elseif (vim.env.REX_SESSION or "") ~= "" then
       if vim.fn.getcmdwintype() ~= "" then return end
       local win = vim.api.nvim_get_current_win()
       vim.cmd.wincmd(key)
-      if vim.api.nvim_get_current_win() ~= win or (vim.env.REX_BLOCK or "") == "" then return end
+      if vim.api.nvim_get_current_win() ~= win then return end
       vim.system({
         rex_bin, "--autostart=false", "--timeout", "2s",
-        "do", "-s", vim.env.REX_SESSION, "-b", vim.env.REX_BLOCK,
+        "do", "-b", vim.env.REX_BLOCK, -- the block also selects its session
         "pane_focus_smart", "direction=" .. direction,
       }, { text = true }, function(res)
         if res.code ~= 0 then

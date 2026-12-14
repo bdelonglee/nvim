@@ -14,6 +14,12 @@ map("v", ":", ";", { noremap = true })
 map("i", "jj", "<Esc>")
 map("i", "kk", "<Esc>")
 
+-- MULTICURSOR (nvim 0.13): <BS> clears cursors (<C-l> is used for pane navigation)
+map("n", "<BS>", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = "Clear multicursors" })
+
 -- Search will center on the line it's found in
 map("n", "N", "Nzz")
 map("n", "n", "nzz")

@@ -20,6 +20,17 @@ map("n", "<BS>", function()
   vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
 end, { desc = "Clear multicursors" })
 
+-- <C-n>: add a cursor here and jump to the next match (like VS Code Cmd+D).
+-- First press (no cursors yet) searches the word under the cursor.
+map("n", "<C-n>", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) == 0 then
+    vim.fn.setreg("/", "\\<" .. vim.fn.expand("<cword>") .. "\\>")
+    vim.o.hlsearch = true
+  end
+  return "1Qn"
+end, { expr = true, desc = "Multicursor: add + next match" })
+
 -- Search will center on the line it's found in
 map("n", "N", "Nzz")
 map("n", "n", "nzz")
